@@ -1,4 +1,4 @@
-{
+npm install express{
   "name": "bfhl-api",
   "version": "1.0.0",
   "description": "BFHL REST API for processing arrays and returning categorized data",

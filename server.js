@@ -33,7 +33,33 @@ function generateUserId(fullName) {
     return `${fullName.toLowerCase()}_${day}${month}${year}`;
 }
 
-// Main API endpoint
+// GET endpoint for testing in browser
+app.get('/bfhl', (req, res) => {
+    res.json({
+        message: 'BFHL API is working!',
+        instructions: 'Use POST method to test the API',
+        example_request: {
+            method: 'POST',
+            url: '/bfhl',
+            headers: { 'Content-Type': 'application/json' },
+            body: { data: ['a', '1', '334', '4', 'R', '$'] }
+        },
+        example_response: {
+            is_success: true,
+            user_id: generateUserId("seshinkarthiga"),
+            email: "seshinkarthiga@xyz.com",
+            roll_number: "ABCD123",
+            odd_numbers: ["1"],
+            even_numbers: ["334", "4"],
+            alphabets: ["A", "R"],
+            special_characters: ["$"],
+            sum: "339",
+            concat_string: "Ra"
+        }
+    });
+});
+
+// Main API endpoint (POST)
 app.post('/bfhl', (req, res) => {
     try {
         const { data } = req.body;
@@ -114,7 +140,8 @@ app.get('/', (req, res) => {
     res.json({
         message: 'BFHL API is running',
         endpoint: '/bfhl',
-        method: 'POST'
+        method: 'POST',
+        test_in_browser: 'GET /bfhl'
     });
 });
 
@@ -122,6 +149,7 @@ app.get('/', (req, res) => {
 app.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`);
     console.log(`API endpoint: http://localhost:${PORT}/bfhl`);
+    console.log(`Test in browser: http://localhost:${PORT}/bfhl`);
 });
 
 module.exports = app; 
